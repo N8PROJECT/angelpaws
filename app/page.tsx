@@ -1,17 +1,18 @@
 import Image from "next/image";
 import { preload } from "react-dom";
-import { Heart, House, PawPrint } from "lucide-react";
-import { DonationForm } from "../components/donation-form";
-import { ProductGrid } from "../components/product-grid";
+import { Heart, PawPrint } from "lucide-react";
+import { BookingForm } from "../components/booking-form";
+import { ServiceGrid } from "../components/service-grid";
 import { Reveal } from "../components/reveal";
 import { SiteHeader } from "../components/site-header";
-import { Action, ServiceActions } from "../components/ui";
+import { Action, SalonDetails, ServiceActions } from "../components/ui";
+import { whatsapp } from "../lib/content";
 
 const features = [
-  ["Affordable Pricing", "Thoughtful care with cost in mind."],
-  ["Loving Professionals", "Gentle attention for pets of every personality."],
-  ["Comprehensive Services", "Support for everyday care, comfort, and nutrition."],
-  ["Safe & Comfortable", "A calm environment where pets can feel at home."],
+  ["Feline-Only Salon", "A quiet space dedicated to cats."],
+  ["Anna & Mom", "A women-owned salon with a personal touch."],
+  ["Force-Free Handling", "Gentle grooming without pinning or scruffing."],
+  ["Cage-Free Care", "A low-stress approach for shy and rescued cats."],
 ];
 
 const heroSource = "/images/hero.webp";
@@ -28,90 +29,85 @@ export default function Home() {
         <section id="home" className="hero" aria-labelledby="hero-title">
           <div className="shell hero-grid">
             <Reveal className="hero-copy" stagger>
-              <h1 id="hero-title">Care <span className="house-mark" aria-hidden="true"><House /><PawPrint /></span><br />Beyond Cost</h1>
-              <p>Providing loving, affordable services that keep tails wagging and hearts happy.</p>
+              <p className="eyebrow">5.0★ Google Rating (452 Reviews) · Dedicated Cat Grooming Salon</p>
+              <h1 id="hero-title">Force-Free, Gentle Cat Grooming at Jalan Pelikat</h1>
+              <p>No pinning, no scruffing—run by Anna & Mom with patience and love so even shy or rescued cats feel safe and calm.</p>
               <ServiceActions />
             </Reveal>
             <Reveal className="hero-visual" delay={0.08}>
               <img src={heroSource} srcSet={heroSourceSet} sizes={heroSizes} alt="Gray tabby looking through an opening in torn paper" width={968} height={1210} />
             </Reveal>
           </div>
-          <Image className="peeking-dog" src="/images/peeking-dog.webp" alt="" width={387} height={465} />
+          <Image className="peeking-cat" src="/images/white-cat.webp" alt="" width={387} height={465} />
         </section>
         <section className="section shell about-grid" id="about" aria-labelledby="about-title">
           <Reveal className="about-heading" stagger>
-            <p className="eyebrow">Why We?</p>
-            <h2 id="about-title">Best Agency For<br className="desktop-break" /> your Pet.</h2>
-            <p className="section-lead">Trusted care and affordable services designed to keep your furry friends happy and healthy.</p>
+            <p className="eyebrow">About Angel Paws</p>
+            <h2 id="about-title">Meet Anna & Mom</h2>
+            <p className="section-lead">Angel Paws is a women-owned, feline-only salon in Singapore. Anna & Mom specialize in calm, low-stress grooming without scruffing or cages.</p>
           </Reveal>
           <Reveal className="about-images" stagger>
-            <div className="about-arch"><Image src="/images/about.webp" alt="Illustration of a shelter volunteer spending time with two dogs" fill sizes="(max-width: 767px) 80vw, 43vw" /></div>
+            <div className="about-arch"><Image src="/images/hero.webp" alt="Gray tabby peeking through an opening" fill sizes="(max-width: 767px) 80vw, 43vw" /></div>
             <div className="cat-inset"><Image src="/images/white-cat.webp" alt="" fill sizes="190px" /></div>
-            <div className="proof-card"><span className="proof-icon"><Heart size={19} aria-hidden="true" /></span><div><strong>Pet Health</strong><small>Comfort and everyday care</small></div></div>
+            <div className="proof-card"><span className="proof-icon"><Heart size={19} aria-hidden="true" /></span><div><strong>Force-Free Care</strong><small>At your cat’s pace</small></div></div>
           </Reveal>
           <Reveal className="about-features" stagger>
-            <ul id="services" className="features">
+            <ul className="features">
               {features.map(([title, description]) => <li key={title}><PawPrint size={19} aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></li>)}
             </ul>
             <ServiceActions />
           </Reveal>
         </section>
-        <section className="section shell nutrition" id="products" aria-labelledby="products-title">
+        <section className="section shell services" id="services" aria-labelledby="services-title">
           <Reveal className="section-heading" stagger>
-            <p className="eyebrow">Pet Nutritions</p>
-            <h2 id="products-title">Nutritious Bites, Happy Tails</h2>
-            <p id="catalog-preview" className="preview-note">Sample catalog · Prices are illustrative</p>
+            <h2 id="services-title">Cat Grooming Services</h2>
           </Reveal>
-          <ProductGrid />
-          <Reveal className="center-action"><Action href="/shop" icon="arrow">View More</Action></Reveal>
+          <ServiceGrid />
+          <Reveal className="center-action"><Action href="#booking">Choose a Service & Day</Action></Reveal>
         </section>
-        <section className="shell impact-section" id="impact" aria-labelledby="impact-title">
+        <section className="shell impact-section" id="reviews" aria-label="Customer review">
           <Reveal>
             <div className="impact-banner">
               <div className="impact-main">
-                <div className="impact-portrait"><Image src="/images/golden-dog.webp" alt="" fill sizes="145px" /></div>
-                <h2 id="impact-title">Every Paw, Every Heart<br />See Our Care in Action</h2>
+                <div className="impact-portrait"><Image src="/images/white-cat.webp" alt="" fill sizes="145px" /></div>
+                <figure><blockquote>“Brought my kitty for grooming at Angel Paws and he came back looking like a teddy bear! Big thank you to Anna and her Mom for being so patient.”</blockquote><figcaption>— Verified Google Review</figcaption></figure>
               </div>
               <div className="impact-aside">
-                <Image className="impact-pets" src="/images/pet-group.webp" alt="" width={486} height={474} sizes="165px" />
                 <PawPrint size={34} aria-hidden="true" />
-                <span>Pet Stories</span>
+                <span>5.0★ Google Rating</span>
               </div>
             </div>
           </Reveal>
         </section>
-        <section className="section shell donation-grid" id="donation" aria-labelledby="donation-title">
-          <Reveal className="donation-copy" stagger>
-            <p className="eyebrow">Donations</p>
-            <h2 id="donation-title">Your Gift Changes Lives</h2>
-            <p className="section-lead">Help give pets a safe place to rest, nourishing meals, and the care they need to thrive.</p>
-            <DonationForm />
+        <section className="section shell booking-grid" id="booking" aria-labelledby="booking-title">
+          <Reveal stagger>
+            <h2 id="booking-title">Book a Grooming Visit</h2>
+            <BookingForm />
           </Reveal>
-          <Reveal className="donation-images" delay={0.08}>
-            <div className="donation-art">
-              <span className="sage-circle" />
-              <Image className="box-dogs" src="/images/box-dogs.webp" alt="Two young dogs in a cardboard box" width={505} height={459} sizes="(max-width: 767px) 70vw, 39vw" />
-              <div className="sky-circle"><Image src="/images/golden-dog.webp" alt="" fill sizes="180px" /></div>
+          <Reveal className="booking-images" delay={0.08}>
+            <div className="booking-art">
+              <span className="lavender-blob" />
+              <Image className="booking-cat" src="/images/white-cat.webp" alt="" width={505} height={459} sizes="(max-width: 767px) 70vw, 39vw" />
+              <div className="lavender-circle"><Image src="/images/hero.webp" alt="" fill sizes="180px" /></div>
             </div>
           </Reveal>
         </section>
-        <section className="closing" id="contact" aria-labelledby="closing-title">
+      </main>
+      <footer className="closing" id="contact" aria-labelledby="closing-title">
           <div className="shell closing-inner">
             <Reveal className="closing-copy" stagger>
-              <h2 id="closing-title">Start Your <em>Journey</em><br /> with Pet Love!</h2>
-              <p>Give a little love and help pets get the care they deserve.</p>
+              <h2 id="closing-title">Visit <em>Angel Paws</em></h2>
+              <SalonDetails />
               <div className="actions">
-                <Action href="#donation" icon="arrow">Donate Now</Action>
-                <Action href="/contact" kind="light" icon="phone">Schedule a Call</Action>
+                <Action href={whatsapp}>Book via WhatsApp</Action>
               </div>
             </Reveal>
             <div className="closing-animals" aria-hidden="true">
-              <Image className="closing-left" src="/images/pet-group.webp" alt="" width={486} height={474} sizes="(max-width: 767px) 35vw, 22vw" />
-              <Image className="closing-right" src="/images/parrot.webp" alt="" width={350} height={486} sizes="(max-width: 767px) 25vw, 20vw" />
+              <Image className="closing-left" src="/images/white-cat.webp" alt="" width={486} height={474} sizes="(max-width: 767px) 35vw, 22vw" />
+              <PawPrint className="closing-right closing-paw" />
             </div>
           </div>
-        </section>
-      </main>
+      </footer>
     </div>
   </>;
 }

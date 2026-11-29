@@ -1,21 +1,22 @@
-﻿import Image from "next/image";
-import { notFound } from "next/navigation";
+﻿import { notFound } from "next/navigation";
 import { Interior } from "../../../components/interior";
 import { Action } from "../../../components/ui";
-import { money, products } from "../../../lib/content";
+import { services, whatsapp } from "../../../lib/content";
 
 export function generateStaticParams() {
-  return products.map(({ slug }) => ({ slug }));
+  return services.map(({ slug }) => ({ slug }));
 }
 
-export default async function Product({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Service({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = products.find((item) => item.slug === slug);
-  if (!product) notFound();
-  return <Interior title={product.name}>
-    <div className="product-detail">
-      <Image src={`/images/${slug}.webp`} width={500} height={625} alt={`${product.name} concept packaging`} />
-      <div><p className="eyebrow">{product.category}</p><p>{product.description}</p><p>{money(product.price)} · Illustrative price</p><p>Sample product. Purchasing is unavailable.</p><Action href="/shop" kind="secondary">Back to Shop</Action></div>
+  const service = services.find((item) => item.slug === slug);
+  if (!service) notFound();
+
+  return <Interior title={service.name}>
+    <p>{service.description}</p>
+    <div className="actions">
+      <Action href={whatsapp}>Book via WhatsApp</Action>
+      <Action href="/#services" kind="secondary">All Services</Action>
     </div>
   </Interior>;
 }

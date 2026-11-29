@@ -5,8 +5,8 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tailory | Care Beyond Cost",
-  description: "Explore Tailory’s approach to affordable pet care, everyday nutrition, and animal welfare.",
+  title: "Angel Paws | Force-Free Cat Grooming in Singapore",
+  description: "Force-free, gentle cat grooming at Jalan Pelikat, Singapore, with Anna & Mom.",
   robots: { index: false, follow: false },
 };
 

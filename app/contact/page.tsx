@@ -1,7 +1,10 @@
 ﻿import { Interior } from "../../components/interior";
+import { Action, SalonDetails } from "../../components/ui";
+import { whatsapp } from "../../lib/content";
 
 export default function Contact() {
-  return <Interior title="Schedule a Call">
-    <p>Scheduling is unavailable in this preview. Tailory’s contact details are pending confirmation.</p>
+  return <Interior title="Visit Angel Paws">
+    <SalonDetails />
+    <Action href={whatsapp}>Book via WhatsApp</Action>
   </Interior>;
 }

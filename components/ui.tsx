@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, PawPrint, Phone } from "lucide-react";
 import type { ReactNode } from "react";
+import { address, hours, instagram, whatsapp } from "../lib/content";
 
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
-  return <Link href="/#home" className="brand" aria-label="Tailory home" onClick={onNavigate}><PawPrint aria-hidden="true" />tailory</Link>;
+  return <Link href="/#home" className="brand" aria-label="Angel Paws home" onClick={onNavigate}><PawPrint aria-hidden="true" />Angel Paws</Link>;
 }
 
 export function Action({ href, children, kind = "primary", icon }: {
@@ -16,5 +17,13 @@ export function Action({ href, children, kind = "primary", icon }: {
 }
 
 export function ServiceActions() {
-  return <div className="actions"><Action href="/#services" icon="arrow">Our Services</Action><Action href="/contact" kind="secondary" icon="phone">Schedule a Call</Action></div>;
+  return <div className="actions"><Action href={whatsapp}>Book via WhatsApp</Action><Action href="/#services" kind="secondary">Our Services</Action></div>;
+}
+
+export function SalonDetails() {
+  return <>
+    <p>Angel Paws · {address}</p>
+    <p>{hours}</p>
+    <p>WhatsApp: <a href={whatsapp}>+65 8750 4143</a> · Instagram: <a href={instagram}>@angelpaws_sg</a></p>
+  </>;
 }
